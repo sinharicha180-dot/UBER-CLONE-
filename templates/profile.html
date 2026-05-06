@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile | Uber Clone{% endblock %}
+
+{% block content %}
+<section class="panel profile-panel">
+  <div class="profile-header">
+    <div class="profile-avatar">{{ current_user.name[0] }}</div>
+    <div class="profile-info">
+      <h1>{{ current_user.name }}</h1>
+      <p class="email">{{ current_user.email }}</p>
+      {% if current_user.is_driver %}
+      <div class="rating">
+        <span class="stars">⭐ {{ "%.1f"|format(current_user.rating) }}</span>
+        <span class="rides">{{ current_user.total_rides }} rides</span>
+      </div>
+      {% endif %}
+    </div>
+    <a href="{{ url_for('edit_profile') }}" class="button">Edit Profile</a>
+  </div>
+
+  <div class="profile-grid">
+    <div class="panel stat-card">
+      <h3>{% if current_user.is_driver %}Total Earned{% else %}Spent{% endif %}</h3>
+      <p class="stat-value">${{ "%.2f"|format(total_earned) }}</p>
+    </div>
+
+    <div class="panel stat-card">
+      <h3>Wallet Balance</h3>
+      <p class="stat-value">${{ "%.2f"|format(current_user.wallet_balance) }}</p>
+      <a href="{{ url_for('wallet') }}" class="button button-small">Manage</a>
+    </div>
+
+    <div class="panel stat-card">
+      <h3>Phone</h3>
+      <p class="stat-value">{{ current_user.phone or 'Not set' }}</p>
+    </div>
+
+    {% if current_user.is_driver %}
+    <div class="panel stat-card">
+      <h3>Vehicle</h3>
+      <p class="stat-value">{{ current_user.vehicle or 'Not set' }}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="panel">
+    <h2>Account Settings</h2>
+    <a href="{{ url_for('wallet') }}">Wallet & Payments</a><br/>
+    <a href="{{ url_for('notifications') }}">Notifications</a><br/>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </div>
+</section>
+{% endblock %}

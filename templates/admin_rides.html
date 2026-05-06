@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}All Rides | Uber Clone{% endblock %}
+
+{% block content %}
+<section class="panel admin-rides-panel">
+  <h1>All Rides</h1>
+
+  <div class="rides-table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Rider</th>
+          <th>Driver</th>
+          <th>Pickup</th>
+          <th>Dropoff</th>
+          <th>Fare</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ride in rides %}
+        <tr>
+          <td><a href="{{ url_for('ride_detail', ride_id=ride.id) }}">{{ ride.id }}</a></td>
+          <td>{{ ride.rider.name }}</td>
+          <td>{{ ride.driver.name if ride.driver else 'N/A' }}</td>
+          <td>{{ ride.pickup[:20] }}</td>
+          <td>{{ ride.dropoff[:20] }}</td>
+          <td>${{ "%.2f"|format(ride.fare) }}</td>
+          <td><span class="status-{{ ride.status }}">{{ ride.status }}</span></td>
+          <td>{{ ride.created_at.strftime('%m/%d/%Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <a href="{{ url_for('admin_dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+</section>
+{% endblock %}

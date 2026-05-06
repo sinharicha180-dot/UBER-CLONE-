@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Users | Uber Clone{% endblock %}
+
+{% block content %}
+<section class="panel admin-users-panel">
+  <h1>Manage Users</h1>
+
+  <div class="users-table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Type</th>
+          <th>Rating</th>
+          <th>Rides</th>
+          <th>Balance</th>
+          <th>Joined</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in users %}
+        <tr>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{% if user.is_admin %}Admin{% elif user.is_driver %}Driver{% else %}Rider{% endif %}</td>
+          <td>⭐ {{ "%.1f"|format(user.rating) }}</td>
+          <td>{{ user.total_rides }}</td>
+          <td>${{ "%.2f"|format(user.wallet_balance) }}</td>
+          <td>{{ user.created_at.strftime('%m/%d/%Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <a href="{{ url_for('admin_dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+</section>
+{% endblock %}

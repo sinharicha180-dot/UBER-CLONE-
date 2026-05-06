@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications | Uber Clone{% endblock %}
+
+{% block content %}
+<section class="panel notifications-panel">
+  <h1>Notifications</h1>
+  
+  {% if notifications %}
+  <div class="notifications-list">
+    {% for notification in notifications %}
+    <div class="notification {% if notification.is_read %}read{% else %}unread{% endif %}">
+      <div class="notification-icon">
+        {% if notification.type == 'ride_request' %}📍
+        {% elif notification.type == 'driver_accepted' %}✓
+        {% elif notification.type == 'ride_cancelled' %}✕
+        {% elif notification.type == 'payment' %}💳
+        {% else %}📢
+        {% endif %}
+      </div>
+      <div class="notification-content">
+        <p>{{ notification.message }}</p>
+        <small>{{ notification.created_at.strftime('%m/%d/%Y %I:%M %p') }}</small>
+      </div>
+      {% if notification.ride_id %}
+      <a href="{{ url_for('ride_detail', ride_id=notification.ride_id) }}" class="button button-small">View</a>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No notifications yet.</p>
+  {% endif %}
+
+  <a href="{{ url_for('profile') }}" class="button button-secondary">Back to Profile</a>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard | Uber Clone{% endblock %}
+
+{% block content %}
+<section class="admin-dashboard">
+  <h1>Admin Dashboard</h1>
+
+  <div class="admin-stats-grid">
+    <div class="panel stat-card">
+      <h3>Total Rides</h3>
+      <p class="stat-value">{{ total_rides }}</p>
+      <a href="{{ url_for('admin_rides') }}">View Details</a>
+    </div>
+
+    <div class="panel stat-card">
+      <h3>Total Users</h3>
+      <p class="stat-value">{{ total_users }}</p>
+      <a href="{{ url_for('admin_users') }}">Manage Users</a>
+    </div>
+
+    <div class="panel stat-card">
+      <h3>Total Revenue</h3>
+      <p class="stat-value">${{ "%.2f"|format(total_revenue) }}</p>
+    </div>
+  </div>
+
+  <div class="admin-menu">
+    <h2>Admin Tools</h2>
+    <a href="{{ url_for('admin_users') }}" class="button">Manage Users</a>
+    <a href="{{ url_for('admin_rides') }}" class="button">View All Rides</a>
+    <a href="{{ url_for('dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+  </div>
+</section>
+{% endblock %}

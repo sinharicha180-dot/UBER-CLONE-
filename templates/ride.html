@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Book a Ride{% endblock %}
+
+{% block extra_head %}
+<style>
+{% raw %}
+#map { height: 300px; border-radius: 14px; margin-bottom: 20px; }
+{% endraw %}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero-section ride-hero">
+  <div class="hero-copy">
+    <h1>Book a ride in seconds</h1>
+    <p>Choose pickup and drop-off locations, select a ride type, and request your trip instantly.</p>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="panel form-panel">
+    <h2>Request your ride</h2>
+    <form method="post" class="ride-form">
+      <label>Pickup Location<input type="text" name="pickup" placeholder="Current location" required /></label>
+      <label>Dropoff Location<input type="text" name="dropoff" placeholder="Destination" required /></label>
+      <label>Ride Type
+        <select name="ride_type">
+          <option>Standard</option>
+          <option>Premium</option>
+          <option>XL</option>
+        </select>
+      </label>
+      <button type="submit">Request Ride</button>
+    </form>
+  </div>
+
+  <div class="panel map-panel">
+    <h2>Map View</h2>
+    <div id="map"></div>
+    <p>Interactive map for visualizing pickup and dropoff locations.</p>
+  </div>
+</section>
+
+<script>
+{% raw %}
+document.addEventListener('DOMContentLoaded', function() {
+  var map = L.map('map').setView([40.7128, -74.0060], 13); // Default to NYC
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Add markers for demo
+  L.marker([40.7128, -74.0060]).addTo(map).bindPopup('Pickup Location');
+  L.marker([40.7589, -73.9851]).addTo(map).bindPopup('Dropoff Location');
+});
+{% endraw %}
+</script>
+{% endblock %}
+

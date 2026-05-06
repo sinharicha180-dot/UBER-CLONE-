@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.$py.class
+
+# SQLite database
+instance/
+*.db
+
+# Environment files
+.env
+venv/
+.env.*
+
+# Editor files
+.vscode/
+*.swp
+*.swo
+.DS_Store

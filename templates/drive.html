@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Drive with Uber Clone{% endblock %}
+
+{% block content %}
+<section class="hero-section drive-hero">
+  <div class="hero-copy">
+    <h1>Become a driver</h1>
+    <p>Join the network, get more trips, and earn on your schedule.</p>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="panel form-panel">
+    <h2>Driver application</h2>
+    <form method="post" class="driver-form">
+      <label>Full Name<input type="text" name="driver_name" placeholder="Driver name" required /></label>
+      <label>Email<input type="email" name="email" placeholder="driver@example.com" required /></label>
+      <label>Password<input type="password" name="password" placeholder="Create a password" required /></label>
+      <label>Vehicle<input type="text" name="vehicle" placeholder="Car model and year" required /></label>
+      <label>Phone Number<input type="tel" name="phone" placeholder="+1 555 123 4567" required /></label>
+      <button type="submit">Apply to Drive</button>
+    </form>
+  </div>
+
+  <div class="panel info-panel">
+    <h2>Why drive?</h2>
+    <ul>
+      <li>Flexible hours</li>
+      <li>Fast payments</li>
+      <li>Support in every city</li>
+    </ul>
+    <p>Drivers can log in to accept ride requests from the dashboard.</p>
+  </div>
+</section>
+{% endblock %}

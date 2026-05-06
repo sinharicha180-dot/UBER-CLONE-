@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | Uber Clone{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Ride faster. Drive smarter.</p>
+    <h1>Welcome to the Uber Clone experience.</h1>
+    <p>Explore the main ride-hailing workflow with request pages, driver signup, account flows, and a simple dashboard.</p>
+    <div class="hero-actions">
+      <a class="button" href="{{ url_for('ride') }}">Book a ride</a>
+      <a class="button button-secondary" href="{{ url_for('drive') }}">Become a driver</a>
+    </div>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="panel feature-card">
+    <h2>Fast ride requests</h2>
+    <p>Search, choose a vehicle type, and submit a request in a single flow. The clone stores bookings in-memory for demo purposes.</p>
+  </div>
+  <div class="panel feature-card">
+    <h2>Driver onboarding</h2>
+    <p>Drivers can sign up through a dedicated page. Submitted applications appear in the dashboard.</p>
+  </div>
+  <div class="panel feature-card">
+    <h2>Account pages</h2>
+    <p>Includes sign in and signup pages so you can simulate a complete website experience.</p>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-item">
+    <h3>Mobile-ready layout</h3>
+    <p>The cloned interface works on desktop and mobile screens with a responsive design.</p>
+  </div>
+  <div class="feature-item">
+    <h3>Simple dashboard</h3>
+    <p>Monitor ride requests and driver applications on a lightweight dashboard page.</p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}Ride Details | Uber Clone{% endblock %}
+
+{% block content %}
+<section class="panel ride-detail-panel">
+  <h1>Ride #{{ ride.id }}</h1>
+  
+  <div class="ride-status">
+    <div class="status-badge status-{{ ride.status }}">{{ ride.status.upper() }}</div>
+    <p class="ride-date">{{ ride.created_at.strftime('%B %d, %Y at %I:%M %p') }}</p>
+  </div>
+
+  <div class="ride-info-grid">
+    <div class="panel info-card">
+      <h3>Pickup</h3>
+      <p class="location">{{ ride.pickup }}</p>
+    </div>
+
+    <div class="panel info-card">
+      <h3>Dropoff</h3>
+      <p class="location">{{ ride.dropoff }}</p>
+    </div>
+
+    <div class="panel info-card">
+      <h3>Ride Type</h3>
+      <p>{{ ride.ride_type }}</p>
+    </div>
+
+    <div class="panel info-card">
+      <h3>Fare</h3>
+      <p class="fare">${{ "%.2f"|format(ride.fare) }}</p>
+    </div>
+
+    <div class="panel info-card">
+      <h3>Distance</h3>
+      <p>{{ ride.distance }} km</p>
+    </div>
+
+    <div class="panel info-card">
+      <h3>Duration</h3>
+      <p>{{ ride.duration }} min</p>
+    </div>
+  </div>
+
+  {% if ride.status == 'accepted' and ride.driver %}
+  <div class="panel driver-card">
+    <h3>Driver</h3>
+    <p><strong>{{ ride.driver.name }}</strong></p>
+    <p>Rating: ⭐ {{ "%.1f"|format(ride.driver.rating) }}</p>
+    <p>Vehicle: {{ ride.driver.vehicle }}</p>
+  </div>
+  {% elif ride.status == 'requested' and current_user.is_driver %}
+  <a href="{{ url_for('accept_ride', ride_id=ride.id) }}" class="button">Accept Ride</a>
+  {% endif %}
+
+  {% if ride.status not in ['completed', 'cancelled'] %}
+  <form method="post" action="{{ url_for('cancel_ride', ride_id=ride.id) }}" class="panel">
+    <h3>Cancel Ride</h3>
+    <label>Reason:
+      <select name="reason">
+        <option>Changed my mind</option>
+        <option>Driver is taking too long</option>
+        <option>Found another ride</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <button type="submit" class="button button-danger">Cancel Ride</button>
+  </form>
+  {% endif %}
+
+  {% if ride.status == 'completed' and (current_user.id == ride.rider_id or current_user.id == ride.driver_id) %}
+  <div class="panel rating-card">
+    <h3>Rate this Ride</h3>
+    <form method="post" action="{{ url_for('rate_ride', ride_id=ride.id) }}">
+      <label>Rating:
+        <select name="rating" required>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Good</option>
+          <option value="3">3 - Average</option>
+          <option value="2">2 - Poor</option>
+          <option value="1">1 - Terrible</option>
+        </select>
+      </label>
+      <label>Review:
+        <textarea name="review" placeholder="Share your experience..." rows="4"></textarea>
+      </label>
+      <button type="submit">Submit Rating</button>
+    </form>
+  </div>
+  {% endif %}
+
+  <a href="{{ url_for('dashboard') }}" class="button button-secondary">Back to Dashboard</a>
+</section>
+{% endblock %}

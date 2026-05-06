@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<section class="panel dashboard-panel">
+  <h2>Your dashboard</h2>
+  <p>Welcome back, {{ current_user.name }}! {% if current_user.is_driver %}You are a driver.{% else %}You are a rider.{% endif %}</p>
+  <div class="dashboard-grid">
+    <div class="panel small-panel">
+      <h3>Your rides</h3>
+      {% if rides %}
+      <ul class="summary-list">
+        {% for ride in rides %}
+        <li>
+          <strong>{{ ride.pickup }} → {{ ride.dropoff }}</strong> ({{ ride.ride_type }}) - Status: {{ ride.status }}
+          {% if current_user.is_driver and ride.status == 'requested' %}
+          <a href="{{ url_for('accept_ride', ride_id=ride.id) }}" class="button button-small">Accept</a>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No rides yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="panel small-panel">
+      {% if current_user.is_driver %}
+      <h3>Available rides</h3>
+      {% if available_rides %}
+      <ul class="summary-list">
+        {% for ride in available_rides %}
+        <li>
+          <strong>{{ ride.pickup }} → {{ ride.dropoff }}</strong> ({{ ride.ride_type }})
+          <a href="{{ url_for('accept_ride', ride_id=ride.id) }}" class="button button-small">Accept</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>No available rides.</p>
+      {% endif %}
+      {% else %}
+      <h3>Recent activity</h3>
+      <p>Track your ride history and earnings here.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
