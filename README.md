@@ -1,12 +1,11 @@
-<<<<<<< HEAD
 # UBER-CLONE-
-...
-=======
+
 # Uber Clone
 
 A Flask-based Uber clone web application built with Python, Flask, Flask-Login, and Flask-SQLAlchemy.
 
 ## Features
+
 - User signup and login
 - Driver signup
 - Ride booking and ride detail page
@@ -16,6 +15,7 @@ A Flask-based Uber clone web application built with Python, Flask, Flask-Login, 
 - Ratings system scaffold
 
 ## Tech Stack
+
 - Python
 - Flask
 - Flask-Login
@@ -24,13 +24,38 @@ A Flask-based Uber clone web application built with Python, Flask, Flask-Login, 
 - Jinja2 templates
 
 ## Run locally
-1. Install dependencies:
-   ```bash
-   pip install flask flask-sqlalchemy flask-login
-   ```
-2. Start the app:
-   ```bash
-   python APP.PY
-   ```
-3. Open `http://127.0.0.1:5000`
->>>>>>> 5f9ddcd (Add project README)
+
+### 1. Install dependencies
+
+```bash
+pip install flask flask-sqlalchemy flask-login
+```
+
+### 2. Start the app
+
+```bash
+python APP.PY
+```
+
+### 3. Open in browser
+
+```bash
+http://127.0.0.1:5000
+```
+
+## Project Structure
+
+```bash
+UBER-CLONE-
+│
+├── static/
+├── templates/
+├── APP.PY
+├── models.py
+├── README.md
+└── .gitignore
+```
+
+## Author
+
+Richa Sinha
